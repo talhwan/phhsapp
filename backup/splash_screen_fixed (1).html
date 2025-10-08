@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고등어 - 스플래시 화면</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .div_main{
+            margin: 0 auto;
+            max-width: 500px;
+            height: 100vh;
+            background: url('./img/bg_main.png');
+            background-size: 100% 100%; /* 꽉차게 늘려서 배치 */
+            background-repeat: no-repeat;
+            background-position: center;
+            position: relative;
+        }
+
+        /* 메인 콘텐츠 */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 10;
+            padding: 60px 30px 0 30px;
+        }
+
+        .logo-section {
+            margin-top: 40px;
+            margin-bottom: auto;
+        }
+
+        .logo {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* 고등어 캐릭터 영역 (중간) */
+        .mascot-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 50px 0;
+        }
+
+        /* 하단 텍스트 */
+        .bottom-text {
+            margin-bottom: 60px;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.5;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* 반응형 */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 40px 20px 0 20px;
+            }
+            
+            .logo-section {
+                margin-top: 20px;
+            }
+            
+            .logo {
+                font-size: 48px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .bottom-text {
+                font-size: 14px;
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="div_main">
+    <div class="main-content">
+        <div class="logo-section">
+            <div class="logo">고등어</div>
+            <div class="subtitle">
+                고등학생들을 위한<br>
+                문제 해결기<br>
+                V4.1
+            </div>
+        </div>
+        
+        <div class="mascot-area">
+            <!-- 여기에 고등어 캐릭터가 들어갈 공간 -->
+        </div>
+        
+        <div class="bottom-text">
+            고등학교 기간의 방식과 삶에관 방법<br>
+            함께하는 소통을 위로
+        </div>
+    </div>
+</div>
+</body>
+</html>

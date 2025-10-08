@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고등어 - 스플래시 화면</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #4682B4 100%);
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 모바일 컨테이너 */
+        .mobile-container {
+            width: 100%;
+            max-width: 390px; /* iPhone 14 Pro 기준 */
+            height: 100vh;
+            max-height: 844px;
+            position: relative;
+            background: linear-gradient(180deg, #87CEEB 0%, #4682B4 100%);
+            overflow: hidden;
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 구름 효과 */
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+        }
+
+        .cloud1 {
+            width: 120px;
+            height: 60px;
+            top: 80px;
+            left: -30px;
+            transform: rotate(-5deg);
+        }
+
+        .cloud1::before {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            width: 80px;
+            height: 40px;
+            border-radius: 40px;
+            top: -15px;
+            left: 20px;
+        }
+
+        .cloud2 {
+            width: 90px;
+            height: 45px;
+            top: 120px;
+            right: -20px;
+            transform: rotate(8deg);
+        }
+
+        .cloud2::before {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            width: 60px;
+            height: 30px;
+            border-radius: 30px;
+            top: -10px;
+            left: 15px;
+        }
+
+        .cloud3 {
+            width: 100px;
+            height: 50px;
+            top: 200px;
+            left: 10px;
+            transform: rotate(-3deg);
+        }
+
+        .cloud4 {
+            width: 80px;
+            height: 40px;
+            top: 180px;
+            right: 20px;
+            transform: rotate(12deg);
+        }
+
+        /* 메인 콘텐츠 */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-section {
+            margin-bottom: 80px;
+        }
+
+        .logo {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* 고등어 캐릭터 */
+        .mascot-container {
+            position: relative;
+            margin: 40px 0 120px 0;
+        }
+
+        .fish-character {
+            position: relative;
+            width: 140px;
+            height: 90px;
+            margin: 0 auto;
+        }
+
+        /* 고등어 몸체 */
+        .fish-body {
+            width: 100px;
+            height: 70px;
+            background: #2C3E50;
+            border-radius: 45px 15px 45px 15px;
+            position: absolute;
+            left: 20px;
+            top: 10px;
+            transform: rotate(-15deg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 고등어 지느러미 */
+        .fish-fin-top {
+            width: 30px;
+            height: 20px;
+            background: #34495E;
+            border-radius: 0 15px 15px 0;
+            position: absolute;
+            top: -5px;
+            left: 45px;
+            transform: rotate(-20deg);
+        }
+
+        .fish-fin-bottom {
+            width: 25px;
+            height: 15px;
+            background: #34495E;
+            border-radius: 15px 0 0 15px;
+            position: absolute;
+            bottom: 5px;
+            left: 50px;
+            transform: rotate(10deg);
+        }
+
+        /* 고등어 꼬리 */
+        .fish-tail {
+            width: 35px;
+            height: 45px;
+            background: #2C3E50;
+            position: absolute;
+            right: 0;
+            top: 22px;
+            clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
+            transform: rotate(-15deg);
+        }
+
+        /* 고등어 눈 */
+        .fish-eye {
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 35px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .fish-eye::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+        }
+
+        /* 고등어 입 */
+        .fish-mouth {
+            width: 12px;
+            height: 8px;
+            background: #1A252F;
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+            left: 25px;
+        }
+
+        /* 고등어 무늬 */
+        .fish-stripe {
+            width: 60px;
+            height: 4px;
+            background: #1A252F;
+            border-radius: 2px;
+            position: absolute;
+            top: 25px;
+            left: 40px;
+            transform: rotate(-15deg);
+        }
+
+        .fish-stripe::before {
+            content: '';
+            width: 50px;
+            height: 4px;
+            background: #1A252F;
+            border-radius: 2px;
+            position: absolute;
+            top: 12px;
+            left: 5px;
+        }
+
+        .fish-stripe::after {
+            content: '';
+            width: 40px;
+            height: 4px;
+            background: #1A252F;
+            border-radius: 2px;
+            position: absolute;
+            top: 24px;
+            left: 10px;
+        }
+
+        /* 하단 텍스트 */
+        .bottom-text {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.5;
+            opacity: 0.9;
+            font-weight: 300;
+            width: 90%;
+        }
+
+        /* 물결 효과 */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(180deg, rgba(70, 130, 180, 0.3) 0%, rgba(30, 144, 255, 0.8) 100%);
+            clip-path: polygon(0 60%, 25% 40%, 50% 60%, 75% 40%, 100% 60%, 100% 100%, 0% 100%);
+        }
+
+        /* 애니메이션 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-15deg); }
+            50% { transform: translateY(-10px) rotate(-15deg); }
+        }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(0px); }
+            100% { transform: translateX(20px); }
+        }
+
+        .fish-character {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .cloud {
+            animation: cloudMove 6s ease-in-out infinite alternate;
+        }
+
+        /* 반응형 */
+        @media (max-width: 390px) {
+            .mobile-container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+            
+            .logo {
+                font-size: 48px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .bottom-text {
+                font-size: 14px;
+                bottom: 40px;
+            }
+
+            .fish-character {
+                width: 120px;
+                height: 80px;
+            }
+
+            .fish-body {
+                width: 85px;
+                height: 60px;
+            }
+        }
+
+        /* 데스크톱에서 모바일 시뮬레이션 */
+        @media (min-width: 391px) {
+            body {
+                background: #f0f0f0;
+                padding: 20px 0;
+            }
+            
+            .mobile-container {
+                border-radius: 25px;
+                border: 8px solid #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+            <div class="cloud cloud4"></div>
+        </div>
+
+        <div class="wave"></div>
+
+        <div class="main-content">
+        <div class="logo-section">
+            <div class="logo">고등어</div>
+            <div class="subtitle">
+                고등학생들을 위한<br>
+                문제 해결기<br>
+                V4.1
+            </div>
+        </div>
+
+        <div class="mascot-container">
+            <div class="fish-character">
+                <div class="fish-body">
+                    <div class="fish-eye"></div>
+                    <div class="fish-mouth"></div>
+                    <div class="fish-stripe"></div>
+                </div>
+                <div class="fish-fin-top"></div>
+                <div class="fish-fin-bottom"></div>
+                <div class="fish-tail"></div>
+            </div>
+        </div>
+
+            <div class="bottom-text">
+                고등학교 기간의 방식과 삶에관 방법<br>
+                함께하는 소통을 위로
+            </div>
+        </div>
+    </div>
+</body>
+</html>
