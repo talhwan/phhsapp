@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고등어 - 홈</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <img src="../phhsapp/img/simple_logo.svg" alt="고등어" class="header-logo">
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- 공지사항 -->
+            <section class="board-section">
+                <div class="board-header">
+                    <h2>공지사항</h2>
+                    <a href="#" class="more-link">더보기 ></a>
+                </div>
+                <ul class="post-list">
+                    <li class="post-item">
+                        <span class="post-title">오늘 2교시 아침 있음?</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">오늘 2교시 아침 있음?</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">오늘 2교시 아침 있음?</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                </ul>
+                <div class="pagination">
+                    <span class="dot"></span>
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                </div>
+            </section>
+
+            <!-- 자유게시판 -->
+            <section class="board-section">
+                <div class="board-header">
+                    <h2>자유게시판</h2>
+                    <a href="#" class="more-link">더보기 ></a>
+                </div>
+                <ul class="post-list">
+                    <li class="post-item">
+                        <span class="post-title">오늘 2학년 아침 있음?</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">급식 ㅅㅅ 좀</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">케인조엔 본사업 잇나?</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 의명게시판 -->
+            <section class="board-section">
+                <div class="board-header">
+                    <h2>의명게시판</h2>
+                    <a href="#" class="more-link">더보기 ></a>
+                </div>
+                <ul class="post-list">
+                    <li class="post-item">
+                        <span class="post-title">국어샘난쉼...</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">과탐 VS 제인스럽</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">핑인이 거슴이 그드든 의느거임?</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 질문게시판 -->
+            <section class="board-section">
+                <div class="board-header">
+                    <h2>질문게시판</h2>
+                    <a href="#" class="more-link">더보기 ></a>
+                </div>
+                <ul class="post-list">
+                    <li class="post-item">
+                        <span class="post-title">과학 수행평가 어디 아픔 잊고</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">체육복 잇나아도 잊나?</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                    <li class="post-item">
+                        <span class="post-title">수학문제풀이</span>
+                        <span class="post-time">1분전</span>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Menu Overlay -->
+        <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+        <!-- Side Menu -->
+        <nav class="side-menu" id="sideMenu">
+            <button class="menu-close" onclick="toggleMenu()">✕</button>
+
+            <div class="menu-content">
+                <div class="menu-logo">메인페이지</div>
+
+                <div class="menu-section">
+                    <button class="menu-category" onclick="toggleSubmenu(this)">
+                        게시판 <span class="arrow">▲</span>
+                    </button>
+                    <ul class="submenu active">
+                        <li><a href="#">자유게시판</a></li>
+                        <li><a href="#">의명게시판</a></li>
+                        <li><a href="#">질문게시판</a></li>
+                    </ul>
+                </div>
+
+                <div class="menu-item">
+                    <a href="#">랭킹</a>
+                </div>
+
+                <div class="menu-item">
+                    <a href="#">수행평가</a>
+                </div>
+
+                <div class="menu-item">
+                    <a href="#">마이페이지</a>
+                </div>
+
+                <div class="menu-footer">
+                    <a href="#">로그인 | 회원가입</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('sideMenu');
+            const overlay = document.getElementById('menuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function toggleSubmenu(btn) {
+            const submenu = btn.nextElementSibling;
+            const arrow = btn.querySelector('.arrow');
+            submenu.classList.toggle('active');
+            arrow.style.transform = submenu.classList.contains('active') ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+    </script>
+</body>
+</html>

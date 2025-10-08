@@ -1,0 +1,329 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Splash Screen */
+.splash-screen {
+    width: 100%;
+    min-height: 100vh;
+    background: url('../phhsapp/img/bg_main.png') center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.splash-content {
+    text-align: center;
+    color: white;
+    max-width: 400px;
+    width: 100%;
+}
+
+.app-title {
+    font-size: 64px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.app-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0.95;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    margin: 40px 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.splash-footer {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-top: 60px;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .app-title {
+        font-size: 48px;
+    }
+
+    .logo {
+        width: 160px;
+    }
+}
+
+/* Home Page */
+.container {
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.header {
+    background-color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-logo {
+    width: 30px;
+    height: 30px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-btn span {
+    width: 24px;
+    height: 2px;
+    background-color: #333;
+    display: block;
+    transition: 0.3s;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.board-section {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.board-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.more-link {
+    font-size: 14px;
+    color: #999;
+    text-decoration: none;
+}
+
+.post-list {
+    list-style: none;
+}
+
+.post-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.post-item:last-child {
+    border-bottom: none;
+}
+
+.post-title {
+    font-size: 14px;
+    color: #333;
+    flex: 1;
+}
+
+.post-time {
+    font-size: 12px;
+    color: #999;
+    margin-left: 10px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 15px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #ddd;
+}
+
+.dot.active {
+    background-color: #5B9BD5;
+}
+
+/* Side Menu */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 998;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 280px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+    transition: right 0.3s;
+    z-index: 999;
+    overflow-y: auto;
+}
+
+.side-menu.active {
+    right: 0;
+}
+
+.menu-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.menu-content {
+    padding: 60px 0 30px;
+}
+
+.menu-logo {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #5B9BD5;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.menu-section {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.menu-category {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 18px 20px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #333;
+}
+
+.arrow {
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.submenu {
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s;
+    background-color: #f8f8f8;
+}
+
+.submenu.active {
+    max-height: 200px;
+}
+
+.submenu li {
+    padding: 12px 20px 12px 40px;
+}
+
+.submenu a {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu-item {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.menu-item a {
+    display: block;
+    padding: 18px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.menu-footer {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.menu-footer a {
+    color: #5B9BD5;
+    text-decoration: none;
+    font-size: 14px;
+}
