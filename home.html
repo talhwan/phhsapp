@@ -17,22 +17,15 @@
         }
     </script>
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="bg-white min-h-screen">
     <!-- 모바일 컨테이너 -->
     <div class="mx-auto max-w-mobile bg-gray-50 min-h-screen relative">
         
-        <!-- 메인 화면 -->
-        <div id="mainScreen" class="w-full h-full">
-            <!-- 헤더 -->
-            <div class="flex justify-between items-center px-6 py-4 bg-gray-50">
+        <!-- 고정 헤더 -->
+        <div class="fixed top-0 left-1/2 transform -translate-x-1/2 w-full max-w-mobile bg-gray-50 z-40">
+            <div class="flex justify-between items-center px-6 py-4">
                 <!-- 로고 -->
-                <div class="flex items-center">
-                    <svg width="28" height="20" viewBox="0 0 28 20" class="text-gray-800">
-                        <path d="M2 10C2 6 6 2 12 2C18 2 22 6 22 10C22 14 18 18 12 18C6 18 2 14 2 10Z" fill="none" stroke="currentColor" stroke-width="2"/>
-                        <circle cx="8" cy="8" r="2" fill="currentColor"/>
-                        <path d="M20 10L26 6L26 14L20 10Z" fill="currentColor"/>
-                    </svg>
-                </div>
+                <img src="./img/simple_logo.svg" style="height: 30px;" />
                 <!-- 햄버거 메뉴 -->
                 <button onclick="openMenu()" class="p-2">
                     <div class="w-5 h-0.5 bg-gray-800 mb-1"></div>
@@ -40,9 +33,13 @@
                     <div class="w-5 h-0.5 bg-gray-800"></div>
                 </button>
             </div>
+        </div>
+
+        <!-- 메인 화면 -->
+        <div id="mainScreen" class="w-full h-full pt-20">
 
             <!-- 컨텐츠 -->
-            <div class="px-6">
+            <div class="px-6 pb-8">
                 <!-- 공지사항 -->
                 <div class="mb-8">
                     <div class="flex justify-between items-center mb-4">
@@ -145,25 +142,27 @@
         </div>
 
         <!-- 햄버거 메뉴 화면 -->
-        <div id="menuScreen" class="absolute top-0 left-0 w-full h-full bg-gray-100 z-50 hidden">
+        <div id="menuScreen" class="fixed top-0 left-1/2 transform -translate-x-1/2 w-full max-w-mobile h-screen bg-white z-50 hidden">
             <!-- 헤더 -->
             <div class="flex justify-end items-center px-6 py-4">
                 <!-- 닫기 버튼 (오른쪽만) -->
                 <button onclick="closeMenu()" class="text-2xl text-gray-800">×</button>
             </div>
 
-            <!-- 로고 섹션 -->
-            <div class="flex flex-col items-center mb-12">
-                <svg width="40" height="28" viewBox="0 0 40 28" class="text-gray-800 mb-4">
-                    <path d="M4 14C4 8 10 4 18 4C26 4 32 8 32 14C32 20 26 24 18 24C10 24 4 20 4 14Z" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <circle cx="12" cy="11" r="2" fill="currentColor"/>
-                    <path d="M28 14L36 9L36 19L28 14Z" fill="currentColor"/>
-                </svg>
-                <h1 class="text-xl font-bold text-blue-500">메인페이지</h1>
-            </div>
+            <!-- 메뉴 컨텐츠 영역 -->
+            <div class="flex flex-col pt-4">
+                <!-- 로고 섹션 -->
+                <div class="flex flex-col items-center pt-8 pb-16">
+                    <img src="./img/simple_logo.svg" style="height: 30px;" />
+                </div>
 
-            <!-- 메뉴 목록 -->
-            <div class="px-12 space-y-10">
+                <!-- 메뉴 목록 -->
+                <div class="flex-1 px-12 space-y-8 flex flex-col justify-center">
+
+                <div class="text-center">
+                    <button class="text-xl font-bold text-blue-500">메인페이지</button>
+                </div>
+
                 <!-- 게시판 -->
                 <div class="text-center">
                     <button onclick="toggleBoard()" id="boardButton" class="flex items-center justify-center gap-2 text-xl font-bold text-gray-900 w-full">
@@ -193,14 +192,15 @@
                 <div class="text-center">
                     <button class="text-xl font-bold text-gray-900">마이페이지</button>
                 </div>
-            </div>
+                </div>
 
-            <!-- 하단 로그인/회원가입 -->
-            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-                <div class="flex items-center gap-1 text-blue-500 text-base">
-                    <a href="#" class="hover:underline">로그인</a>
-                    <span class="text-gray-400">|</span>
-                    <a href="#" class="hover:underline">회원가입</a>
+                <!-- 하단 로그인/회원가입 -->
+                <div class="fixed bottom-20 pb-16 flex justify-center w-full">
+                    <div class="flex items-center gap-1 text-blue-500 text-lg">
+                        <a href="#" class="hover:underline">로그인</a>
+                        <span class="text-gray-400">|</span>
+                        <a href="#" class="hover:underline">회원가입</a>
+                    </div>
                 </div>
             </div>
         </div>

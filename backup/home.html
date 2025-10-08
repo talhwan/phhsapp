@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고등어 앱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    maxWidth: {
+                        'mobile': '375px'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white min-h-screen">
+    <!-- 모바일 컨테이너 -->
+    <div class="mx-auto max-w-mobile bg-gray-50 min-h-screen relative">
+        
+        <!-- 메인 화면 -->
+        <div id="mainScreen" class="w-full h-full">
+            <!-- 헤더 -->
+            <div class="flex justify-between items-center px-6 py-4 bg-gray-50">
+                <!-- 로고 -->
+                <div class="flex items-center">
+                    <svg width="28" height="20" viewBox="0 0 28 20" class="text-gray-800">
+                        <path d="M2 10C2 6 6 2 12 2C18 2 22 6 22 10C22 14 18 18 12 18C6 18 2 14 2 10Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="8" cy="8" r="2" fill="currentColor"/>
+                        <path d="M20 10L26 6L26 14L20 10Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <!-- 햄버거 메뉴 -->
+                <button onclick="openMenu()" class="p-2">
+                    <div class="w-5 h-0.5 bg-gray-800 mb-1"></div>
+                    <div class="w-5 h-0.5 bg-gray-800 mb-1"></div>
+                    <div class="w-5 h-0.5 bg-gray-800"></div>
+                </button>
+            </div>
+
+            <!-- 컨텐츠 -->
+            <div class="px-6">
+                <!-- 공지사항 -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-900">공지사항</h2>
+                        <span class="text-sm text-gray-400">더보기 ></span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 mb-4">
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">오늘 2월14일 어떤 하루?</span>
+                            <span class="text-xs text-gray-400">14일</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">오늘 2월14일 어떤 하루?</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">어제.. 수정된 내용...</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                    </div>
+
+                    <!-- 페이지 인디케이터 -->
+                    <div class="flex justify-center gap-2">
+                        <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                        <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- 자유게시판 -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-900">자유게시판</h2>
+                        <span class="text-sm text-gray-400">더보기 ></span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4">
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">오늘 2월14일 어떤 건가?</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">급식 소소 등</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">체인스토 독서에</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 학생게시판 -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-900">학생게시판</h2>
+                        <span class="text-sm text-gray-400">더보기 ></span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4">
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">국어에서는...</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">과정 VS 메이스쿨</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">앞만이 가능이 그래도 되는가지?</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 질문게시판 -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-900">질문게시판</h2>
+                        <span class="text-sm text-gray-400">더보기 ></span>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4">
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">과학 수행평가 어쩌게 힌트 합?</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">체육적 특 시설스 읽지 원?</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-700">수학문제에서</span>
+                            <span class="text-xs text-gray-400">1일전</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 햄버거 메뉴 화면 -->
+        <div id="menuScreen" class="absolute top-0 left-0 w-full h-full bg-gray-100 z-50 hidden">
+            <!-- 헤더 -->
+            <div class="flex justify-end items-center px-6 py-4">
+                <!-- 닫기 버튼 (오른쪽만) -->
+                <button onclick="closeMenu()" class="text-2xl text-gray-800">×</button>
+            </div>
+
+            <!-- 로고 섹션 -->
+            <div class="flex flex-col items-center mb-12">
+                <svg width="40" height="28" viewBox="0 0 40 28" class="text-gray-800 mb-4">
+                    <path d="M4 14C4 8 10 4 18 4C26 4 32 8 32 14C32 20 26 24 18 24C10 24 4 20 4 14Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="11" r="2" fill="currentColor"/>
+                    <path d="M28 14L36 9L36 19L28 14Z" fill="currentColor"/>
+                </svg>
+                <h1 class="text-xl font-bold text-blue-500">메인페이지</h1>
+            </div>
+
+            <!-- 메뉴 목록 -->
+            <div class="px-12 space-y-10">
+                <!-- 게시판 -->
+                <div class="text-center">
+                    <button onclick="toggleBoard()" id="boardButton" class="flex items-center justify-center gap-2 text-xl font-bold text-gray-900 w-full">
+                        <span>게시판</span>
+                        <span id="boardArrow" class="text-lg">∧</span>
+                    </button>
+                    
+                    <!-- 게시판 하위 메뉴 -->
+                    <div id="boardSubmenu" class="mt-6 space-y-4 hidden">
+                        <button class="block text-lg text-gray-600 w-full text-center py-2">자유게시판</button>
+                        <button class="block text-lg text-gray-600 w-full text-center py-2">학생게시판</button>
+                        <button class="block text-lg text-gray-600 w-full text-center py-2">질문게시판</button>
+                    </div>
+                </div>
+
+                <!-- 랭킹 -->
+                <div class="text-center">
+                    <button class="text-xl font-bold text-gray-900">랭킹</button>
+                </div>
+
+                <!-- 수행평가 -->
+                <div class="text-center">
+                    <button class="text-xl font-bold text-gray-900">수행평가</button>
+                </div>
+
+                <!-- 마이페이지 -->
+                <div class="text-center">
+                    <button class="text-xl font-bold text-gray-900">마이페이지</button>
+                </div>
+            </div>
+
+            <!-- 하단 로그인/회원가입 -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+                <div class="flex items-center gap-1 text-blue-500 text-base">
+                    <a href="#" class="hover:underline">로그인</a>
+                    <span class="text-gray-400">|</span>
+                    <a href="#" class="hover:underline">회원가입</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 메뉴 열기
+        function openMenu() {
+            document.getElementById('menuScreen').classList.remove('hidden');
+        }
+
+        // 메뉴 닫기
+        function closeMenu() {
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('boardSubmenu').classList.add('hidden');
+            document.getElementById('boardArrow').textContent = '∧';
+        }
+
+        // 게시판 토글
+        function toggleBoard() {
+            const submenu = document.getElementById('boardSubmenu');
+            const arrow = document.getElementById('boardArrow');
+            
+            if (submenu.classList.contains('hidden')) {
+                submenu.classList.remove('hidden');
+                arrow.textContent = '∨';
+            } else {
+                submenu.classList.add('hidden');
+                arrow.textContent = '∧';
+            }
+        }
+    </script>
+</body>
+</html>
